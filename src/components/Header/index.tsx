@@ -53,6 +53,26 @@ export function Header() {
     };
   }, [handleEscape, handlePointerOutside, isMenuOpen]);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 980px)');
+
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (!event.matches) {
+        handleCloseMenu();
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleViewportChange);
+
+    if (!mediaQuery.matches) {
+      handleCloseMenu();
+    }
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleViewportChange);
+    };
+  }, []);
+
   return (
     <>
       <header className="property-header" ref={mobileMenuRef}>
