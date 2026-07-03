@@ -1,0 +1,11 @@
+.app-shell {
+  --color-page-bg: #f1efef;
+  --color-ink: #1e1e1e;
+  --color-deep-ink: #22333b;
+  --color-white: #ffffff;
+  --content-max-width: 1240px;
+
+  min-height: 100vh;
+  color: var(--color-ink);
+  background: var(--color-page-bg);
+}
